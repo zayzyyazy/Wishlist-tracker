@@ -1,0 +1,42 @@
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Category {
+  HOME
+  TECH
+  PERSONAL
+  CLOTHING
+  BEAUTY
+  PETS
+  OTHER
+}
+
+enum Priority {
+  NOW
+  SOON
+  LATER
+}
+
+model WishlistItem {
+  id                  String    @id @default(cuid())
+  name                String
+  price               Decimal?
+  category            Category
+  priority            Priority
+  notes               String?
+  url                 String?
+  aiSuggestedCategory String?
+  aiSuggestedPriority String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@map("wishlist_items")
+}
